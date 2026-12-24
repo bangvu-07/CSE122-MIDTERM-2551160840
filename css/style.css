@@ -1,1 +1,5 @@
 /* Bài thi CSE122: viết CSS tại đây. */
+.header {
+    display: flex;
+    align-items: center;
+}
