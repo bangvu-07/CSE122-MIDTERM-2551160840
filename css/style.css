@@ -1,5 +1,24 @@
 /* Bài thi CSE122: viết CSS tại đây. */
-.header {
-    display: flex;
-    align-items: center;
+.banner {
+  background-color: #030a0c;
+  background-image:
+    linear-gradient(to right, #030a0c 40%, rgba(3, 10, 12, 0) 70%),
+    url("../assets/images/banner.jpg");
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, auto 100%;
+  min-height: 420px;
+  color: white;
+  padding-top: 100px;
 }
+
+#catalog .container {
+    margin-top:50px;
+}
+
+#catalog .text-center {
+    margin-bottom: 30px;
+}
+
+.anh { height: 205px; object-fit: contain; }
+.chan-trang { background: #063d31; color: white; }

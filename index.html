@@ -8,67 +8,149 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-        <header class="container">
-        <div class="container">
-            <div class="row">
-                <div class="col-4">
-                    <a href="#">
-                        <img src="assets/images/logo.png" class="logo" alt="FitLife" width="180">
-                    </a>
-                </div>
-                <div class="col-5">
-                    <nav class="d-flex flex-row">
-                        <ul class="nav-menu">
-                            <li><a href="#" class="active">Trang chủ</a></li>
-                            <li><a href="#goitap">Gói tập</a></li>
-                            <li><a href="#lienhe">Liên hệ</a></li>
-                        </ul>
-                    </nav>
-                </div>
-                <div class="col-3">
-            <button class="btn btn-outline-secondary">
-                Giỏ hàng <span class="badge bg-success">3</span>
-            </button>
-            </div>
-            </div>
-        </div>
-    </header>
+    <main>
+    <div class="container d-flex flex-wrap justify-content-between align-items-center py-2">
+    <img src="assets/images/logo.png" width="180">
+    <div>
+      <a href="#" class="btn text-success fw-bold">Trang chủ</a>
+      <a href="#goitap" class="btn fw-bold">Gói tập</a>
+      <a href="#lienhe" class="btn fw-bold">Liên hệ</a>
+    </div>
+    <a href="#giohang" class="btn border fw-bold">Giỏ hàng <span class="badge bg-success" id="soluong">3</span></a>
+  </div>
 
         <section id="hero">
-            <img src="assets/images/banner.jpg">
             <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
-                     <div class="container">
-            <div class="banner-content">
-
-                <h1>
-                    Nâng cao sức khỏe, sống
-                    <br>
-                    năng động hơn
-                </h1>
-
-                <p>Gym · Yoga · PT cá nhân.</p>
-
-                <a href="#goitap" class="btn-banner">
-                    <button class="btn btn-success">
-                    Khám phá gói tập →
-                    </button>
-                </a>
-
-            </div>
-        </div>
+             <div class="banner">
+    <div class="container">
+      <h1>Nâng cao sức khỏe, sống<br>năng động hơn</h1>
+      <p>Gym · Yoga · PT cá nhân.</p>
+      <a href="#goitap" class="btn btn-success">Khám phá gói tập →</a>
+    </div>
+  </div>
     </section>
+
         <section id="catalog">
             <!-- TODO: 3 cards theo mockup.png -->
+              <div class="container" id="goitap">
+    <h2 class="text-center">Gói tập nổi bật</h2>
+    <div class="row">
+      <div class="col-4">
+        <div class="card p-3 h-100">
+          <img src="assets/images/item-01.jpg" class="anh">
+          <h5 class="mt-3">Gói Gym Cơ bản</h5>
+          <p>Tập luyện tại phòng gym hiện đại.</p>
+          <h5 class="text-success">699.000 đ</h5>
+          <button class="btn btn-success" onclick="themGym()">+ Thêm vào giỏ</button>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card p-3 h-100">
+          <img src="assets/images/item-02.jpg" class="anh">
+          <h5 class="mt-3">Gói Yoga Thư giãn</h5>
+          <p>Cân bằng cơ thể và giảm căng thẳng.</p>
+          <h5 class="text-success">799.000 đ</h5>
+          <button class="btn btn-success" onclick="themYoga()">+ Thêm vào giỏ</button>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card p-3 h-100">
+          <img src="assets/images/item-03.jpg" class="anh">
+          <h5 class="mt-3">Gói PT Cá nhân</h5>
+          <p>Huấn luyện 1:1 theo mục tiêu riêng.</p>
+          <h5 class="text-success">1.990.000 đ</h5>
+          <button class="btn btn-success" onclick="themPT()">+ Thêm vào giỏ</button>
+        </div>
+      </div>
+    </div>
+  </div>
         </section>
+
         <section id="cart">
             <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+       <div class="bg-success-subtle py-4" id="giohang">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="card p-3 h-100">
+            <h4>Giỏ hàng của bạn</h4>
+            <div class="table-responsive">
+              <table class="table">
+                <tr>
+                  <th>Gói tập</th><th>Đơn giá</th><th>Số tháng</th><th>Thành tiền</th><th></th>
+                </tr>
+                <tr id="dongGym" style="display:none">
+                  <td>Gói Gym Cơ bản</td>
+                  <td>699.000 đ</td>
+                  <td>
+                    <button onclick="giamGym()">-</button>
+                    <span id="slGym">0</span>
+                    <button onclick="themGym()">+</button>
+                  </td>
+                  <td id="ttGym">0 đ</td>
+                  <td><button class="btn btn-sm text-danger" onclick="xoaGym()">Xóa</button></td>
+                </tr>
+                <tr id="dongYoga" style="display:none">
+                  <td>Gói Yoga Thư giãn</td>
+                  <td>799.000 đ</td>
+                  <td>
+                    <button onclick="giamYoga()">-</button>
+                    <span id="slYoga">0</span>
+                    <button onclick="themYoga()">+</button>
+                  </td>
+                  <td id="ttYoga">0 đ</td>
+                  <td><button class="btn btn-sm text-danger" onclick="xoaYoga()">Xóa</button></td>
+                </tr>
+                <tr id="dongPT" style="display:none">
+                  <td>Gói PT Cá nhân</td>
+                  <td>1.990.000 đ</td>
+                  <td>
+                    <button onclick="giamPT()">-</button>
+                    <span id="slPT">0</span>
+                    <button onclick="themPT()">+</button>
+                  </td>
+                  <td id="ttPT">0 đ</td>
+                  <td><button class="btn btn-sm text-danger" onclick="xoaPT()">Xóa</button></td>
+                </tr>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary" onclick="xoaHet()">Xóa giỏ hàng</button>
+              <h4>Tổng tiền: <span class="text-success" id="tong">0 đ</span></h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card p-3">
+            <h4>Thông tin đăng ký</h4>
+            <label>Họ và tên *</label>
+            <input id="ten" class="form-control mb-2" placeholder="Nhập họ và tên">
+            <label>Email *</label>
+            <input id="email" class="form-control mb-2" placeholder="name@example.com">
+            <label>Số điện thoại *</label>
+            <input id="sdt" class="form-control mb-3" placeholder="Nhập 10 chữ số">
+            <button class="btn btn-success" onclick="dangKy()">Đăng ký</button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
     </main>
     <footer id="contact">
         <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
+         <div class="chan-trang py-3" id="lienhe">
+    <div class="container">
+      <div class="row">
+        <div class="col-4"><h5>FitLife</h5><p>Gym · Yoga · PT cá nhân.</p></div>
+        <div class="col-4"><h5>Liên kết nhanh</h5><p>Trang chủ · Gói tập · Liên hệ</p></div>
+        <div class="col-4"><h5>Thông tin liên hệ</h5><p>Hà Nội, Việt Nam</p></div>
+      </div>
+      <hr>
+      <p class="text-center">© 2026 FitLife · CSE122 - Đại học Thủy Lợi</p>
+    </div>
+  </div>
     </footer>
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
